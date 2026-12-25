@@ -1,7 +1,7 @@
 {
     "name": "NewWorld",
     "alias": "newworld",
-    "description": "New World \u2014 a thin child of the Base template.",
+    "description": "New World \u2014 a standalone child of the Base template.",
     "keywords": [],
     "priority": 100,
     "providers": [

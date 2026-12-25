@@ -1,0 +1,332 @@
+/* =============================================================================
+   New World template — identity CSS (standalone Base-child port).
+   Ported from the legacy new-world template compiled assets/css/main.css.
+   All rules are scoped under body.NewWorld so they never leak into the admin /
+   other templates. Bootstrap 5 grid comes from mw-framework.css (linked in
+   index.blade.php before this file); colour/font tokens come from
+   design-styles/design-vars.css.
+   ============================================================================= */
+
+body.NewWorld {
+    margin: 0;
+    font-family: var(--mw-font-family-sans-serif, "Lato", sans-serif);
+    font-size: var(--mw-body-font-size, 16px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--mw-text-dark-color, #212529);
+    background-color: #ffffff;
+    -webkit-text-size-adjust: 100%;
+}
+
+body.NewWorld .main {
+    overflow-x: hidden;
+}
+
+body.NewWorld img {
+    max-width: 100%;
+}
+
+body.NewWorld a {
+    color: inherit;
+    text-decoration: none;
+}
+
+body.NewWorld h1, body.NewWorld h2, body.NewWorld h3,
+body.NewWorld h4, body.NewWorld h5, body.NewWorld h6 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--mw-text-dark-color, #212529);
+}
+
+/* ------------------------------------------------------------------ Header */
+body.NewWorld .navigation-holder {
+    position: relative;
+    background: var(--mw-header-background-color, #fff);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.19), 0 1px 6px rgba(0, 0, 0, 0.23);
+}
+
+body.NewWorld .navigation-holder.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+body.NewWorld .navigation {
+    margin-bottom: 0;
+    border: 0;
+    border-radius: 0;
+    transition: all 0.3s;
+    position: relative;
+}
+
+body.NewWorld .navigation > .container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+body.NewWorld .navbar-header {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+body.NewWorld .navigation .logo a,
+body.NewWorld .navigation .logo .logo-text,
+body.NewWorld .navigation .logo a span {
+    color: var(--mw-header-link-color, #212529);
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+body.NewWorld .navigation .logo img {
+    max-width: 180px;
+    height: auto;
+}
+
+body.NewWorld .navigation .menu-overlay {
+    flex: 1;
+}
+
+/* header_style_2 — centre the menu */
+body.NewWorld .header_style_2 .menu-overlay .menu,
+body.NewWorld .mw-module-container-center {
+    display: flex;
+    justify-content: center;
+}
+
+body.NewWorld .navigation .list {
+    display: block;
+    max-width: 100%;
+    text-align: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.NewWorld .navigation .list > li {
+    margin: 0 20px;
+    display: inline-block;
+}
+
+body.NewWorld .navigation .list li a {
+    transition: all 0.3s;
+    font-size: 16px;
+    font-family: var(--mw-font-family-sans-serif, "Lato", sans-serif);
+    font-weight: 600;
+    color: var(--mw-header-link-color, #212529);
+}
+
+body.NewWorld .navigation .list > li > a {
+    display: block;
+    position: relative;
+    padding: 0.7rem 0.5rem;
+}
+
+body.NewWorld .navigation .list > li > a:hover,
+body.NewWorld .navigation .list > li.active > a,
+body.NewWorld .navigation .list > li.active-parent > a {
+    color: var(--mw-header-link-hover-color, #0044de);
+}
+
+/* member nav (profile / cart / search) */
+body.NewWorld .member-nav {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.NewWorld .member-nav > li {
+    position: relative;
+    margin-left: 1rem;
+}
+
+body.NewWorld .member-nav .btn-member .dropdown-toggle {
+    color: #fff;
+}
+
+body.NewWorld .member-nav .btn-cart a,
+body.NewWorld .member-nav .btn-search button {
+    color: var(--mw-header-link-color, #212529);
+    background: transparent;
+    border: 0;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+body.NewWorld .member-nav .shopping-cart-holder .btn:hover {
+    background: rgba(0, 68, 222, 0.1);
+    color: #212529;
+}
+
+/* mobile menu toggle */
+body.NewWorld .mobile-menu-btn,
+body.NewWorld .toggle .mobile-menu-btn {
+    display: none;
+    width: 34px;
+    height: 34px;
+    position: relative;
+}
+
+body.NewWorld .mobile-menu-btn span {
+    display: block;
+    position: absolute;
+    height: 2px;
+    width: 24px;
+    left: 5px;
+    background: var(--mw-header-link-color, #212529);
+    transition: all 0.25s;
+}
+
+body.NewWorld .mobile-menu-btn span:nth-child(1) { top: 11px; }
+body.NewWorld .mobile-menu-btn span:nth-child(2) { top: 17px; }
+body.NewWorld .mobile-menu-btn span:nth-child(3) { top: 23px; }
+
+/* ------------------------------------------------------------- Buttons */
+body.NewWorld .btn-primary {
+    color: var(--mw-light-color, #f8f9fa);
+    background-color: var(--mw-btn-background-color, #0044de);
+    border-color: var(--mw-btn-border-color, #0044de);
+    padding-left: var(--mw-btn-padding-inline, 25px);
+    padding-right: var(--mw-btn-padding-inline, 25px);
+    padding-top: var(--mw-btn-padding-block, 10px);
+    padding-bottom: var(--mw-btn-padding-block, 10px);
+}
+
+body.NewWorld .btn-primary:hover,
+body.NewWorld .btn-primary:focus {
+    color: var(--mw-light-color, #f8f9fa);
+    background-color: var(--mw-btn-background-hover-color, #003abd);
+    border-color: var(--mw-btn-background-hover-color, #0036b2);
+}
+
+/* ------------------------------------------------------------ Main content */
+body.NewWorld .main-content {
+    min-height: 40vh;
+}
+
+body.NewWorld .section-2,
+body.NewWorld .section-3 {
+    padding: 30px 0 0 0;
+}
+
+/* --------------------------------------------------------------- Footer */
+body.NewWorld footer {
+    background: var(--mw-footer-primary-color, #212529);
+    color: var(--mw-footer-text-color, #979aa6);
+    font-size: 14px;
+    line-height: 1.71;
+}
+
+body.NewWorld footer .logo-column img {
+    max-width: 120px;
+}
+
+body.NewWorld footer h6 {
+    color: var(--mw-footer-link-color, #f8f9fa);
+    margin-bottom: 10px;
+    text-transform: none;
+}
+
+body.NewWorld footer a,
+body.NewWorld footer p a {
+    color: var(--mw-footer-link-color, #f8f9fa);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+body.NewWorld footer a:hover {
+    color: #fff;
+}
+
+body.NewWorld footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+body.NewWorld footer ul li {
+    display: inline-block;
+    margin: 0 10px 0 0;
+}
+
+body.NewWorld footer p {
+    color: var(--mw-footer-text-color, #979aa6);
+}
+
+/* back-to-top */
+body.NewWorld #to-top {
+    width: 40px;
+    height: 40px;
+    background-color: var(--mw-primary-color, #0044de);
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    cursor: pointer;
+    opacity: 0.4;
+    border: 0;
+    color: #fff;
+    padding: 0;
+    z-index: 99;
+}
+
+body.NewWorld #to-top:hover {
+    opacity: 1;
+}
+
+body.NewWorld #to-top:before {
+    content: "\f077";
+    color: #fff;
+    font-family: "FontAwesome";
+}
+
+/* preloader */
+body.NewWorld .js-ajax-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+
+/* ---------------------------------------------------------- Responsive */
+@media screen and (max-width: 991px) {
+    body.NewWorld .navigation .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--mw-footer-primary-color, #212529);
+        padding: 80px 20px 20px;
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+        z-index: 1030;
+        overflow-y: auto;
+    }
+
+    body.NewWorld .navigation .menu-overlay.open {
+        transform: translateX(0);
+    }
+
+    body.NewWorld .navigation .menu-overlay .list > li {
+        display: block;
+        margin: 0;
+    }
+
+    body.NewWorld .navigation .menu-overlay .list li a {
+        color: var(--mw-footer-link-color, #f8f9fa);
+    }
+
+    body.NewWorld .mobile-menu-btn,
+    body.NewWorld .toggle .mobile-menu-btn {
+        display: inline-block;
+    }
+}

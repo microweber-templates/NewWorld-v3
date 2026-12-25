@@ -1,6 +1,6 @@
 {
-    "name": "microweber-templates/new-world",
-    "description": "New World — a thin child of the Base template.",
+    "name": "microweber-templates/newworld",
+    "description": "New World — a standalone child of the Base template.",
     "type": "microweber-template",
     "authors": [
         {
@@ -12,12 +12,12 @@
         "website",
         "cms",
         "template",
-        "new-world",
+        "newworld",
         "child",
         "base"
     ],
     "extra": {
-        "preview_url": "https://new-world.sites.microweber.page/",
+        "preview_url": "https://newworld.sites.microweber.page/",
         "target-dir": "NewWorld"
     },
     "license": "MIT"

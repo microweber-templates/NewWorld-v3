@@ -1,33 +1,38 @@
 /* =============================================================================
    New World template — design tokens (design-vars layer).
-   Ported from the legacy new-world v3 template (config.php stylesheet settings:
-   primary #0044de, dark #3f4043, text #212121, Lato font). Mirrors the
-   Big/Base/Events design-styles/design-vars.css pattern. Contains ONLY
-   :root custom properties.
+   Ported from the legacy new-world template (config.php stylesheet settings +
+   compiled assets/css/main.css). Contains ONLY :root custom properties, to match
+   the Big/Base design-styles/design-vars.css pattern.
 
    Loaded by Base's master.blade.php as <link id="mw-template-design-vars-child">:
    AFTER Base's default design-vars.css (so this template's identity wins) and
    BEFORE the saved colour scheme + live_edit.css (so user/Live-Edit edits override).
    ============================================================================= */
 :root {
-    --mw-font-family-sans-serif: Lato, sans-serif;
+    --mw-font-family-sans-serif: Lato, "Segoe UI", sans-serif;
     --mw-primary-color: #0044de;
     --mw-link-color: #0044de;
+    --mw-dark-color: #212529;
+    --mw-light-color: #f8f9fa;
+    --mw-text-dark-color: #212121;
+    --mw-text-light-color: #f4f4f4;
+    --mw-body-font-size: 16px;
     --mw-header-background-color: #ffffff;
-    --mw-header-link-color: #212121;
+    --mw-header-link-color: #212529;
     --mw-header-link-hover-color: #0044de;
-    --mw-footer-primary-color: #0b0f1a;
-    --mw-footer-link-color: #c7ccd6;
+    --mw-footer-primary-color: #212529;
+    --mw-footer-link-color: #f8f9fa;
+    --mw-footer-text-color: #979aa6;
     --mw-footer-button-background-color: #0044de;
-    --mw-footer-button-background-hover-color: #0036b3;
-    --mw-btn-padding-block: 12px;
-    --mw-btn-padding-inline: 34px;
+    --mw-footer-button-background-hover-color: #003abd;
+    --mw-btn-padding-block: 10px;
+    --mw-btn-padding-inline: 25px;
     --mw-btn-background-color: #0044de;
-    --mw-btn-background-hover-color: #0036b3;
+    --mw-btn-background-hover-color: #003abd;
     --mw-btn-border-color: #0044de;
-    --mw-btn-secondary-background-color: #3f4043;
-    --mw-btn-secondary-background-hover-color: #212121;
-    --mw-btn-secondary-border-color: #3f4043;
+    --mw-btn-secondary-background-color: #6c757d;
+    --mw-btn-secondary-background-hover-color: #5c636a;
+    --mw-btn-secondary-border-color: #6c757d;
     --mw-btn-outline-background-hover-color: #0044de;
     --mw-btn-outline-text-color: #0044de;
     --mw-btn-outline-border-color: #0044de;

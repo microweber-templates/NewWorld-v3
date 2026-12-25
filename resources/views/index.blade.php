@@ -6,189 +6,174 @@ type: layout
 content_type: static
 name: Home
 position: 1
-description: Home
+description: Home layout
 
 */
 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" <?php print lang_attributes(); ?>>
 <head>
     <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>New World</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap">
-    <link rel="stylesheet" href="{{ template_asset('design-styles/design-vars.css') }}">
+    <title>{content_meta_title}</title>
+    <meta name="keywords" content="{content_meta_keywords}">
+    <meta name="description" content="{content_meta_description}">
+    <meta property="og:title" content="{content_meta_title}">
+    <meta property="og:type" content="{og_type}">
+    <meta property="og:url" content="{content_url}">
+    <meta property="og:image" content="{content_image}">
+    <meta property="og:description" content="{og_description}">
+    <meta property="og:site_name" content="{og_site_name}">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="stylesheet" type="text/css"
+          href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap">
+
     <link rel="stylesheet" href="{{ asset('packages/microweber-css-framework-bootstrap/css/mw-framework.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ template_asset('css/new-world.css') }}?v=nw2">
-    <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mw-icons-mind/line/style.css">
-    <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/font-awesome/font-awesome.css" type="text/css">
+    <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mdi/css/materialdesignicons.min.css" type="text/css">
+    <link rel="stylesheet" href="{{ template_asset('design-styles/design-vars.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ template_asset('css/newworld.css') }}?v=nw1" type="text/css">
 </head>
 <body class="NewWorld">
 
-    <header class="nw-header" id="nw-top">
-        <div class="container">
-            <div class="nw-bar">
-                <a class="nw-brand" href="/">
-                    <img src="{{ template_asset('img/logo-dark.png') }}" alt="New World">
-                </a>
-                <button class="nw-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nw-nav">
-                    <span></span><span></span><span></span>
-                </button>
-                <ul class="nw-nav" id="nw-nav">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#work">Our Work</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <a class="nw-btn nw-cta-link" href="#contact">Get Started</a>
+<div class="main">
+
+    <header class="navigation-holder sticky-nav not-transparent header_style_2">
+        <nav class="navigation">
+            <div class="container">
+                <div class="navbar-header">
+                    <module type="logo" class="logo" id="header-logo" data-alt-logo="false"/>
+
+                    <div class="menu-overlay">
+                        <div class="menu">
+                            <div class="mw-module-container-center">
+                                <module type="menu" name="header_menu" id="header_menu" template="navbar"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="member-nav main-member-nav visible-search">
+                        <li class="dropdown btn-member">
+                            <a href="{{ site_url() }}registration" class="btn btn-primary">Log in</a>
+                        </li>
+                        <li class="dropdown btn-cart">
+                            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" role="button"
+                               aria-haspopup="true" aria-expanded="false">
+                                <i class="mdi mdi-cart-outline mdi-20px"></i>
+                                <span class="js-shopping-cart-quantity"></span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end shopping-cart">
+                                <module type="shop/cart" template="small_modal" class="no-settings"/>
+                            </div>
+                        </li>
+                        <li class="search btn-search">
+                            <form class="d-flex flex-nowrap align-items-center" action="{{ site_url() }}search" method="get">
+                                <button class="btn btn-search" type="submit" aria-label="Search">
+                                    <i class="mdi mdi-magnify"></i>
+                                </button>
+                                <input type="search" placeholder="Search" id="keywords" name="keywords" class="d-none d-lg-inline-block">
+                            </form>
+                        </li>
+                        <li class="toggle">
+                            <a href="javascript:;" class="js-menu-toggle mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
+        </nav>
     </header>
 
     <main>
         <div class="edit main-content" rel="content" field="content">
-
-            <section class="nw-hero" id="home" style="background-image:url('{{ template_asset('img/slide-1.jpg') }}')">
-                <div class="container">
-                    <div class="nw-hero-copy">
-                        <h1>This is the default<br>template of Microweber</h1>
-                        <p class="lead">Drag and drop open-source website builder<br>and CMS of new generation.</p>
-                        <a class="nw-btn light" href="#features">Call to action</a>
-                    </div>
-                </div>
-            </section>
-
-            <section class="nw-section" id="features">
-                <div class="container">
-                    <div class="nw-section-head">
-                        <h2>Build a website, it's easy and free</h2>
-                        <p>Professional developers can freely access the code, exchanging their knowledge and contributions with the rest of the open-source community</p>
-                    </div>
-                    <div class="row g-4">
-                        <div class="col-sm-6 col-lg-4">
-                            <div class="nw-card">
-                                <div class="nw-stamp"><i class="mw-micon-Monitor-2"></i></div>
-                                <h4>Beautiful Website</h4>
-                                <p>It is a long established fact that a reader will be distracted by the readable content of a page.</p>
-                            </div>
-                        </div>
-                        <div class="col-sm-6 col-lg-4">
-                            <div class="nw-card">
-                                <div class="nw-stamp"><i class="mw-micon-Earphones"></i></div>
-                                <h4>Modern Design</h4>
-                                <p>It is a long established fact that a reader will be distracted by the readable content of a page.</p>
-                            </div>
-                        </div>
-                        <div class="col-sm-6 col-lg-4">
-                            <div class="nw-card">
-                                <div class="nw-stamp"><i class="mw-micon-Duplicate-Window"></i></div>
-                                <h4>Easy Interface</h4>
-                                <p>It is a long established fact that a reader will be distracted by the readable content of a page.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="nw-section nw-info" id="about">
-                <div class="container">
-                    <div class="row align-items-center g-5">
-                        <div class="col-lg-6">
-                            <div class="nw-info-img" style="background-image:url('{{ template_asset('img/info-1.png') }}')"></div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="nw-info-copy">
-                                <span class="kicker">About the builder</span>
-                                <h2>Do design and code</h2>
-                                <p>The Website builder is an open-source content management system and website builder. It is based on the PHP programming language and the Laravel web application framework, using drag and drop and allowing users to quickly create content.</p>
-                                <a class="nw-btn" href="#contact">More about this</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="nw-cta" id="work" style="background-image:url('{{ template_asset('img/parallax.jpg') }}')">
-                <div class="container">
-                    <h2>Ready to build your new world?</h2>
-                    <p>Launch a professional website in minutes, no code required.</p>
-                    <a class="nw-btn light" href="#contact">Register Today</a>
-                </div>
-            </section>
-
-            <section class="nw-section">
-                <div class="container">
-                    <div class="nw-quote">
-                        <span class="kicker">Testimonials</span>
-                        <blockquote>&ldquo;Microweber made it effortless to launch our site. The drag-and-drop builder is genuinely a joy to use every single day.&rdquo;</blockquote>
-                        <p class="nw-quote-author">Logan Wilson &middot; CEO / Founder</p>
-                    </div>
-                </div>
-            </section>
-
+            <module type="layouts" template="home-banners/skin-1"/>
+            <module type="layouts" template="skin-2"/>
+            <module type="layouts" template="features/skin-1"/>
+            <module type="layouts" template="features/skin-6"/>
+            <module type="layouts" template="skin-3"/>
+            <module type="layouts" template="info-blocks/skin-6"/>
+            <module type="layouts" template="info-blocks/skin-7"/>
+            <module type="layouts" template="skin-7"/>
+            <module type="layouts" template="skin-2"/>
+            <module type="layouts" template="info-blocks/skin-3"/>
+            <module type="layouts" template="skin-2"/>
+            <module type="layouts" template="blockquotes/skin-3"/>
+            <module type="layouts" template="skin-8"/>
         </div>
     </main>
 
-    <footer class="nw-footer" id="contact">
+    <footer class="p-t-60 p-b-60">
         <div class="container">
-            <div class="edit nodrop" field="newworld_footer" rel="global">
-                <div class="row g-4">
-                    <div class="col-lg-3 col-md-6 nw-foot-logo">
-                        <img src="{{ template_asset('img/logo-footer.png') }}" alt="New World">
-                        <p>Microweber is a free open-source drag and drop website builder and CMS, built on the Laravel PHP framework.</p>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <h6>Navigation</h6>
-                        <ul class="list-unstyled">
-                            <li><a href="/">Home</a></li>
-                            <li><a href="#about">About</a></li>
-                            <li><a href="#features">Features</a></li>
-                            <li><a href="#contact">Contact</a></li>
-                        </ul>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <h6>Subscribe for Newsletter</h6>
-                        <module type="contact_form" template="subscribe-1" id="footer_newsletter"/>
-                    </div>
-                    <div class="col-lg-3 col-md-6">
-                        <h6>Social Networks</h6>
-                        <div class="nw-socials">
-                            <a href="https://facebook.com/" aria-label="Facebook"><i class="mdi mdi-facebook"></i></a>
-                            <a href="https://twitter.com/" aria-label="Twitter"><i class="mdi mdi-twitter"></i></a>
-                            <a href="https://youtube.com/" aria-label="YouTube"><i class="mdi mdi-youtube"></i></a>
-                            <a href="https://linkedin.com/" aria-label="LinkedIn"><i class="mdi mdi-linkedin"></i></a>
+            <div class="edit nodrop safe-mode" field="newworld_footer" rel="global">
+                <div class="row">
+                    <div class="col-12 col-lg-3 mx-auto logo-column text-center text-lg-start m-b-20 allow-drop">
+                        <div class="m-b-10">
+                            <img src="{{ template_asset('img/logo_footer.png') }}" alt="New World">
                         </div>
+                    </div>
+
+                    <div class="col-12 col-lg-5 mx-auto text-center text-lg-start m-b-40 allow-drop">
+                        <module type="menu" template="simple" id="footer_menu" name="footer_menu"/>
+                        <p>Microweber is a free open source drag and drop website builder and CMS. It is under the MIT license and built on the Laravel PHP framework.</p>
+                    </div>
+
+                    <div class="col-12 col-sm col-lg mx-auto allow-drop">
+                        <h6 class="m-b-10 m-t-5">Subscribe for Newsletter</h6>
+                        <module type="contact_form" template="footer" id="footer_newsletter"/>
+                    </div>
+
+                    <div class="col-12 col-sm col-lg mx-auto text-center text-sm-end allow-drop">
+                        <h6 class="m-t-5">Social Networks</h6>
+                        <module type="social_links" id="footer_socials"/>
                     </div>
                 </div>
             </div>
-            <div class="nw-copy edit" field="newworld_footer_copyright" rel="global">
-                All Rights Reserved &copy; Your Brand Ltd.
+
+            <div class="row copyright">
+                <div class="col-md-6 text-center text-md-start edit" field="newworld_footer_copyright" rel="global">
+                    <p>All Rights Reserved &copy; <?php print date('Y'); ?> - Your Brand Ltd.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p><?php print powered_by_link(); ?></p>
+                </div>
             </div>
         </div>
     </footer>
 
-    <script>
-        (function () {
-            var header = document.querySelector('.nw-header');
-            var toggle = document.querySelector('.nw-toggle');
-            var nav = document.getElementById('nw-nav');
-            if (!header || !toggle || !nav) { return; }
-            toggle.addEventListener('click', function () {
-                var open = header.classList.toggle('nw-open');
-                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            });
-            nav.addEventListener('click', function (event) {
-                if (event.target.closest('a')) {
-                    header.classList.remove('nw-open');
-                    toggle.setAttribute('aria-expanded', 'false');
-                }
-            });
-        })();
-    </script>
+</div>
+
+<button id="to-top" class="btn" type="button" aria-label="Back to top"></button>
+
+<script>
+(function () {
+    var toggle = document.querySelector('.js-menu-toggle');
+    var overlay = document.querySelector('.navigation .menu-overlay');
+    if (toggle && overlay) {
+        toggle.addEventListener('click', function () {
+            var open = overlay.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        overlay.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                overlay.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+    var toTop = document.getElementById('to-top');
+    if (toTop) {
+        toTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+})();
+</script>
 
 </body>
 </html>
