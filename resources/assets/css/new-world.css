@@ -1,0 +1,461 @@
+/* =============================================================================
+   New World — identity stylesheet (standalone Base child).
+
+   The legacy new-world v3 template shipped a 603 KB compiled Bootstrap-3/4
+   main.css (plus broken SASS-error stubs for the per-file css). That framework
+   collides with Base's Bootstrap 5, so it is NOT ported wholesale. Instead the
+   template's OWN identity — layout, palette, hero, typography, cards, footer —
+   is re-authored here on top of Base's Bootstrap 5 grid. Colours/fonts live in
+   design-styles/design-vars.css; this file consumes those tokens.
+   ============================================================================= */
+
+:root {
+    --nw-primary: var(--mw-primary-color, #0044de);
+    --nw-primary-dark: #0036b3;
+    --nw-ink: #212121;
+    --nw-muted: #6b7280;
+    --nw-dark: #0b0f1a;
+}
+
+body.NewWorld {
+    font-family: var(--mw-font-family-sans-serif, Lato, sans-serif);
+    color: var(--nw-ink);
+    background: #ffffff;
+    margin: 0;
+}
+
+body.NewWorld h1,
+body.NewWorld h2,
+body.NewWorld h3,
+body.NewWorld h4,
+body.NewWorld h5,
+body.NewWorld h6 {
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--nw-ink);
+}
+
+body.NewWorld p {
+    line-height: 1.7;
+    color: var(--nw-muted);
+}
+
+body.NewWorld a {
+    color: var(--nw-primary);
+    text-decoration: none;
+}
+
+body.NewWorld img {
+    max-width: 100%;
+}
+
+/* ---- Self-contained grid ----------------------------------------------------
+   The standalone index document does not load Base's Bootstrap 5 bundle, so the
+   Bootstrap 5 grid/utility classes used in the markup are defined here with the
+   same semantics (identical output if the framework is ever loaded as well). */
+body.NewWorld *,
+body.NewWorld *::before,
+body.NewWorld *::after {
+    box-sizing: border-box;
+}
+
+body.NewWorld .container {
+    width: 100%;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+body.NewWorld .row {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: calc(-1 * var(--bs-gutter-y));
+    margin-left: calc(-.5 * var(--bs-gutter-x));
+    margin-right: calc(-.5 * var(--bs-gutter-x));
+}
+
+body.NewWorld .row > * {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding-left: calc(.5 * var(--bs-gutter-x));
+    padding-right: calc(.5 * var(--bs-gutter-x));
+    margin-top: var(--bs-gutter-y);
+}
+
+body.NewWorld .row.g-4 { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
+body.NewWorld .row.g-5 { --bs-gutter-x: 3rem; --bs-gutter-y: 3rem; }
+body.NewWorld .align-items-center { align-items: center; }
+body.NewWorld .list-unstyled { list-style: none; padding-left: 0; margin: 0; }
+body.NewWorld .nw-footer .list-unstyled li { margin-bottom: 8px; }
+
+@media (min-width: 576px) {
+    body.NewWorld .row > .col-sm-6 { width: 50%; }
+}
+
+@media (min-width: 768px) {
+    body.NewWorld .row > .col-md-6 { width: 50%; }
+}
+
+@media (min-width: 992px) {
+    body.NewWorld .row > .col-lg-3 { width: 25%; }
+    body.NewWorld .row > .col-lg-4 { width: 33.33333333%; }
+    body.NewWorld .row > .col-lg-6 { width: 50%; }
+}
+
+/* ---- Buttons --------------------------------------------------------------- */
+.nw-btn {
+    display: inline-block;
+    padding: 12px 34px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    border: 2px solid var(--nw-primary);
+    background: var(--nw-primary);
+    color: #fff;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+    cursor: pointer;
+}
+
+.nw-btn:hover {
+    background: var(--nw-primary-dark);
+    border-color: var(--nw-primary-dark);
+    color: #fff;
+}
+
+.nw-btn.ghost {
+    background: transparent;
+    color: var(--nw-primary);
+}
+
+.nw-btn.ghost:hover {
+    background: var(--nw-primary);
+    color: #fff;
+}
+
+.nw-btn.light {
+    background: #fff;
+    border-color: #fff;
+    color: var(--nw-primary);
+}
+
+/* ---- Header / navigation --------------------------------------------------- */
+.nw-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(17, 24, 39, .06);
+}
+
+.nw-header .nw-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 0;
+}
+
+.nw-header .nw-brand img {
+    max-height: 40px;
+    width: auto;
+}
+
+.nw-header .nw-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nw-header .nw-nav a {
+    color: var(--nw-ink);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 6px 0;
+}
+
+.nw-header .nw-nav a:hover {
+    color: var(--nw-primary);
+}
+
+.nw-header .nw-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.nw-header .nw-toggle span {
+    width: 24px;
+    height: 2px;
+    background: var(--nw-ink);
+    display: block;
+}
+
+/* ---- Hero ------------------------------------------------------------------ */
+.nw-hero {
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-align: left;
+}
+
+.nw-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 14, 32, .45), rgba(8, 14, 32, .1));
+}
+
+.nw-hero .nw-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0;
+    padding: 80px 0;
+}
+
+.nw-hero h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    margin-bottom: 20px;
+}
+
+.nw-hero .lead {
+    color: rgba(255, 255, 255, .88);
+    font-size: 1.2rem;
+    margin-bottom: 34px;
+}
+
+/* ---- Generic section ------------------------------------------------------- */
+.nw-section {
+    padding: 80px 0;
+}
+
+.nw-section-head {
+    max-width: 680px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.nw-section-head h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    margin-bottom: 14px;
+}
+
+.nw-section-head .kicker {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--nw-primary);
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* ---- Feature cards --------------------------------------------------------- */
+.nw-card {
+    height: 100%;
+    background: #fff;
+    border-radius: 10px;
+    padding: 38px 30px;
+    box-shadow: 0 18px 45px rgba(17, 24, 39, .08);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.nw-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 26px 60px rgba(17, 24, 39, .14);
+}
+
+.nw-card .nw-stamp {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 68, 222, .1);
+    color: var(--nw-primary);
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.nw-card h4 {
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+}
+
+/* ---- Info block (image + text) -------------------------------------------- */
+.nw-info {
+    background: #f6f8fc;
+}
+
+.nw-info .nw-info-img {
+    min-height: 420px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+}
+
+.nw-info h2 {
+    margin-bottom: 18px;
+}
+
+.nw-info .nw-info-copy {
+    padding: 20px 10px;
+}
+
+/* ---- Call to action banner ------------------------------------------------- */
+.nw-cta {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-align: center;
+    padding: 90px 0;
+}
+
+.nw-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 68, 222, .82);
+}
+
+.nw-cta > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.nw-cta h2 {
+    color: #fff;
+    margin-bottom: 14px;
+}
+
+.nw-cta p {
+    color: rgba(255, 255, 255, .9);
+    margin-bottom: 28px;
+}
+
+/* ---- Testimonial ----------------------------------------------------------- */
+.nw-quote {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.nw-quote blockquote {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--nw-ink);
+    margin: 0 0 20px;
+}
+
+.nw-quote .nw-quote-author {
+    color: var(--nw-primary);
+    font-weight: 700;
+}
+
+/* ---- Footer ---------------------------------------------------------------- */
+.nw-footer {
+    background: var(--nw-dark);
+    color: #c7ccd6;
+    padding: 70px 0 30px;
+}
+
+.nw-footer h6 {
+    color: #fff;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.nw-footer a {
+    color: #c7ccd6;
+}
+
+.nw-footer a:hover {
+    color: #fff;
+}
+
+.nw-footer .nw-foot-logo img {
+    max-height: 42px;
+    margin-bottom: 18px;
+}
+
+.nw-footer .nw-socials {
+    display: flex;
+    gap: 14px;
+}
+
+.nw-footer .nw-socials a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.nw-footer .nw-socials a:hover {
+    background: var(--nw-primary);
+}
+
+.nw-footer .nw-copy {
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    margin-top: 44px;
+    padding-top: 22px;
+    font-size: 14px;
+    color: #8b93a3;
+}
+
+/* ---- Responsive ------------------------------------------------------------ */
+@media (max-width: 991.98px) {
+    .nw-header .nw-toggle {
+        display: flex;
+    }
+
+    .nw-header .nw-nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-direction: column;
+        gap: 0;
+        background: #fff;
+        padding: 10px 20px 20px;
+        box-shadow: 0 16px 30px rgba(17, 24, 39, .1);
+    }
+
+    .nw-header.nw-open .nw-nav {
+        display: flex;
+    }
+
+    .nw-header .nw-cta-link {
+        display: none;
+    }
+
+    .nw-section {
+        padding: 56px 0;
+    }
+}

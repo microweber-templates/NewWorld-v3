@@ -1,0 +1,34 @@
+/* =============================================================================
+   New World template — design tokens (design-vars layer).
+   Ported from the legacy new-world v3 template (config.php stylesheet settings:
+   primary #0044de, dark #3f4043, text #212121, Lato font). Mirrors the
+   Big/Base/Events design-styles/design-vars.css pattern. Contains ONLY
+   :root custom properties.
+
+   Loaded by Base's master.blade.php as <link id="mw-template-design-vars-child">:
+   AFTER Base's default design-vars.css (so this template's identity wins) and
+   BEFORE the saved colour scheme + live_edit.css (so user/Live-Edit edits override).
+   ============================================================================= */
+:root {
+    --mw-font-family-sans-serif: Lato, sans-serif;
+    --mw-primary-color: #0044de;
+    --mw-link-color: #0044de;
+    --mw-header-background-color: #ffffff;
+    --mw-header-link-color: #212121;
+    --mw-header-link-hover-color: #0044de;
+    --mw-footer-primary-color: #0b0f1a;
+    --mw-footer-link-color: #c7ccd6;
+    --mw-footer-button-background-color: #0044de;
+    --mw-footer-button-background-hover-color: #0036b3;
+    --mw-btn-padding-block: 12px;
+    --mw-btn-padding-inline: 34px;
+    --mw-btn-background-color: #0044de;
+    --mw-btn-background-hover-color: #0036b3;
+    --mw-btn-border-color: #0044de;
+    --mw-btn-secondary-background-color: #3f4043;
+    --mw-btn-secondary-background-hover-color: #212121;
+    --mw-btn-secondary-border-color: #3f4043;
+    --mw-btn-outline-background-hover-color: #0044de;
+    --mw-btn-outline-text-color: #0044de;
+    --mw-btn-outline-border-color: #0044de;
+}

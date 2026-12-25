@@ -1,0 +1,11 @@
+{
+    "name": "NewWorld",
+    "alias": "newworld",
+    "description": "New World \u2014 a thin child of the Base template.",
+    "keywords": [],
+    "priority": 100,
+    "providers": [
+        "Templates\\NewWorld\\Providers\\NewWorldTemplateServiceProvider"
+    ],
+    "files": []
+}
