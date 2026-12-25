@@ -35,7 +35,7 @@ description: Home layout
     <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/font-awesome/font-awesome.css" type="text/css">
     <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mdi/css/materialdesignicons.min.css" type="text/css">
     <link rel="stylesheet" href="{{ template_asset('design-styles/design-vars.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ template_asset('css/newworld.css') }}?v=nw1" type="text/css">
+    <link rel="stylesheet" href="{{ template_asset('css/newworld.css') }}?v=nw2" type="text/css">
 </head>
 <body class="NewWorld">
 
@@ -114,7 +114,7 @@ description: Home layout
                 <div class="row">
                     <div class="col-12 col-lg-3 mx-auto logo-column text-center text-lg-start m-b-20 allow-drop">
                         <div class="m-b-10">
-                            <img src="{{ template_asset('img/logo_footer.png') }}" alt="New World">
+                            <img src="{{ template_asset('img/logo_footer.png') }}?v=2" alt="New World">
                         </div>
                     </div>
 

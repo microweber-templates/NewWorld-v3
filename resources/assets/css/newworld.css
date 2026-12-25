@@ -330,3 +330,82 @@ body.NewWorld .js-ajax-loading {
         display: inline-block;
     }
 }
+
+/* ===== Authored demo content (bespoke home) — nw-* ===== */
+body.NewWorld .nw-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+body.NewWorld .nw-eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;color:#0044de;margin-bottom:16px;text-transform:uppercase}
+body.NewWorld .nw-btn{display:inline-block;padding:14px 30px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;border:2px solid transparent}
+body.NewWorld .nw-btn-primary{background:#0044de;color:#fff}
+body.NewWorld .nw-btn-primary:hover{background:#0035ad}
+body.NewWorld .nw-btn-ghost{border-color:#d2d9e8;color:#0b1b3a}
+body.NewWorld .nw-btn-ghost:hover{border-color:#0044de;color:#0044de}
+body.NewWorld .nw-btn-light{background:#fff;color:#0044de}
+body.NewWorld .nw-btn-block{display:block;text-align:center;margin-top:18px}
+body.NewWorld .nw-head{max-width:660px;margin:0 auto 54px;text-align:center}
+body.NewWorld .nw-head h2{font-size:40px;font-weight:900;color:#0b1b3a;margin:0 0 14px;line-height:1.1}
+body.NewWorld .nw-head p{font-size:17px;line-height:1.7;color:#5a6577;margin:0}
+
+/* hero */
+body.NewWorld .nw-hero{padding:80px 0 70px;background:linear-gradient(180deg,#f4f7ff,#fff)}
+body.NewWorld .nw-hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+body.NewWorld .nw-hero-copy h1{font-size:56px;line-height:1.05;font-weight:900;color:#0b1b3a;margin:0 0 20px;letter-spacing:-.01em}
+body.NewWorld .nw-hero-copy p{font-size:19px;line-height:1.65;color:#5a6577;margin:0 0 30px;max-width:500px}
+body.NewWorld .nw-hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+body.NewWorld .nw-hero-logos span{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:#9aa3b2;margin-bottom:6px}
+body.NewWorld .nw-hero-logos strong{font-size:15px;color:#7a8398;font-weight:700}
+body.NewWorld .nw-hero-media img{width:100%;height:440px;object-fit:cover;border-radius:16px;box-shadow:0 40px 80px -40px rgba(0,68,222,.5)}
+
+/* stats */
+body.NewWorld .nw-stats{background:#0b1b3a;padding:44px 0}
+body.NewWorld .nw-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+body.NewWorld .nw-stats-grid strong{display:block;font-size:38px;font-weight:900;color:#fff;line-height:1}
+body.NewWorld .nw-stats-grid span{display:block;margin-top:8px;color:#9fb0d4;font-size:14px}
+
+/* features */
+body.NewWorld .nw-features{padding:88px 0}
+body.NewWorld .nw-feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+body.NewWorld .nw-feat{background:#fff;border:1px solid #e8ecf4;border-radius:14px;padding:32px 28px;transition:.2s}
+body.NewWorld .nw-feat:hover{box-shadow:0 20px 44px -28px rgba(11,27,58,.4);transform:translateY(-3px)}
+body.NewWorld .nw-feat-ic{width:52px;height:52px;border-radius:12px;background:#eaf0ff;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+body.NewWorld .nw-feat-ic i{font-size:26px;color:#0044de}
+body.NewWorld .nw-feat h3{font-size:19px;font-weight:700;color:#0b1b3a;margin:0 0 8px}
+body.NewWorld .nw-feat p{font-size:15px;line-height:1.6;color:#5a6577;margin:0}
+
+/* split */
+body.NewWorld .nw-split{padding:40px 0 88px}
+body.NewWorld .nw-split-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+body.NewWorld .nw-split-media img{width:100%;height:420px;object-fit:cover;border-radius:16px}
+body.NewWorld .nw-split-copy h2{font-size:36px;font-weight:900;color:#0b1b3a;margin:0 0 16px;line-height:1.1}
+body.NewWorld .nw-split-copy p{font-size:16.5px;line-height:1.7;color:#5a6577;margin:0 0 22px}
+body.NewWorld .nw-ticks{list-style:none;padding:0;margin:0}
+body.NewWorld .nw-ticks li{position:relative;padding-left:32px;margin-bottom:14px;color:#0b1b3a;font-size:15.5px}
+body.NewWorld .nw-ticks li:before{content:"\2713";position:absolute;left:0;top:-1px;width:22px;height:22px;border-radius:50%;background:#0044de;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+
+/* pricing */
+body.NewWorld .nw-pricing{padding:40px 0 88px;background:#f4f7ff}
+body.NewWorld .nw-price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+body.NewWorld .nw-price{background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:36px 30px;position:relative}
+body.NewWorld .nw-price-featured{border-color:#0044de;box-shadow:0 24px 50px -30px rgba(0,68,222,.55);transform:scale(1.03)}
+body.NewWorld .nw-price-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#0044de;color:#fff;font-size:12px;font-weight:700;padding:5px 16px;border-radius:20px;letter-spacing:.03em}
+body.NewWorld .nw-price h4{font-size:18px;font-weight:700;color:#0b1b3a;margin:0 0 10px}
+body.NewWorld .nw-price-amt{font-size:42px;font-weight:900;color:#0b1b3a;line-height:1}
+body.NewWorld .nw-price-amt span{font-size:16px;font-weight:500;color:#8892a4}
+body.NewWorld .nw-price>p{font-size:14.5px;color:#5a6577;margin:12px 0 18px}
+body.NewWorld .nw-price ul{list-style:none;padding:0;margin:0}
+body.NewWorld .nw-price ul li{padding:9px 0 9px 26px;position:relative;font-size:14.5px;color:#36405a;border-top:1px solid #eef2f8}
+body.NewWorld .nw-price ul li:before{content:"\2713";position:absolute;left:0;color:#0044de;font-weight:700}
+
+/* CTA */
+body.NewWorld .nw-cta{background:#0044de;padding:76px 0}
+body.NewWorld .nw-cta-inner{text-align:center;max-width:680px;margin:0 auto}
+body.NewWorld .nw-cta-inner h2{font-size:38px;font-weight:900;color:#fff;margin:0 0 12px;line-height:1.15}
+body.NewWorld .nw-cta-inner p{color:#cdd9f7;font-size:17px;margin:0 0 28px}
+
+@media(max-width:860px){
+  body.NewWorld .nw-hero-grid,body.NewWorld .nw-split-grid{grid-template-columns:1fr;gap:34px}
+  body.NewWorld .nw-stats-grid{grid-template-columns:repeat(2,1fr);gap:28px}
+  body.NewWorld .nw-feat-grid,body.NewWorld .nw-price-grid{grid-template-columns:1fr}
+  body.NewWorld .nw-price-featured{transform:none}
+  body.NewWorld .nw-hero-copy h1{font-size:38px}
+  body.NewWorld .nw-head h2{font-size:30px}
+}
