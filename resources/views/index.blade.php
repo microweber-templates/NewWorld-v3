@@ -17,15 +17,7 @@ description: Home layout
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{content_meta_title}</title>
-    <meta name="keywords" content="{content_meta_keywords}">
-    <meta name="description" content="{content_meta_description}">
-    <meta property="og:title" content="{content_meta_title}">
-    <meta property="og:type" content="{og_type}">
-    <meta property="og:url" content="{content_url}">
-    <meta property="og:image" content="{content_image}">
-    <meta property="og:description" content="{og_description}">
-    <meta property="og:site_name" content="{og_site_name}">
+    {!! meta_tags_head() !!}
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="stylesheet" type="text/css"
@@ -35,7 +27,7 @@ description: Home layout
     <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/font-awesome/font-awesome.css" type="text/css">
     <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mdi/css/materialdesignicons.min.css" type="text/css">
     <link rel="stylesheet" href="{{ template_asset('design-styles/design-vars.css') }}" type="text/css">
-    <link rel="stylesheet" href="{{ template_asset('css/newworld.css') }}?v=nw2" type="text/css">
+    <link rel="stylesheet" href="{{ template_asset('css/newworld.css') }}?v=nw3" type="text/css">
 </head>
 <body class="NewWorld">
 
