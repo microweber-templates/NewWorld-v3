@@ -112,7 +112,7 @@ description: Home layout
 
                     <div class="col-12 col-lg-5 mx-auto text-center text-lg-start m-b-40 allow-drop">
                         <module type="menu" template="simple" id="footer_menu" name="footer_menu"/>
-                        <p>Microweber is a free open source drag and drop website builder and CMS. It is under the MIT license and built on the Laravel PHP framework.</p>
+                        <p>We build modern, responsive websites and digital experiences that help forward-thinking brands stand out and grow. Thoughtfully designed, built to last.</p>
                     </div>
 
                     <div class="col-12 col-sm col-lg mx-auto allow-drop">
